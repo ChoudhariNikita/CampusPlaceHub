@@ -1,0 +1,52 @@
+# ----------------------------------------
+# Python and Flask project .gitignore
+# ----------------------------------------
+
+# 🧠 Ignore all SQLite database files
+*.db
+*.sqlite3
+*.sqlite
+
+# 🗂 If your databases are in a folder (like /database)
+database/*.db
+
+# 🐍 Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 🧰 Virtual environment folders
+env/
+venv/
+ENV/
+.venv/
+.idea/
+.vscode/
+
+# 🧱 Flask instance or uploads (if any)
+instance/
+uploads/
+
+# 🌐 System files (macOS, Windows)
+.DS_Store
+Thumbs.db
+
+# 📦 Dependencies (if you use these managers)
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# 🧪 Pytest or coverage reports
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 🔐 Environment variables and configs
+.env
+.env.local
+.env.*.local
+
+# 📄 Logs
+*.log
