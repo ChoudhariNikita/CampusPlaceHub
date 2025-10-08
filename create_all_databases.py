@@ -1,7 +1,29 @@
 import sqlite3
+import os
+
+# ---------------------------
+# Folder Setup
+# ---------------------------
+
+# Get current script directory (same as where this file lives)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Folder for all database files
+DB_FOLDER = os.path.join(BASE_DIR, "databases")
+
+# Create folder if it doesn’t exist
+os.makedirs(DB_FOLDER, exist_ok=True)
+
+def db_path(filename):
+    """Helper to get full path of a .db file inside the databases folder"""
+    return os.path.join(DB_FOLDER, filename)
+
+# ---------------------------
+# Database Creation Functions
+# ---------------------------
 
 def create_users_db():
-    con = sqlite3.connect("users.db")
+    con = sqlite3.connect(db_path("users.db"))
     print("[users.db] Database opened successfully")
     con.execute("""
         CREATE TABLE IF NOT EXISTS Users (
@@ -17,7 +39,7 @@ def create_users_db():
 
 
 def create_admin_db():
-    con = sqlite3.connect("admin.db")
+    con = sqlite3.connect(db_path("admin.db"))
     print("[admin.db] Database opened successfully")
     con.execute("""
         CREATE TABLE IF NOT EXISTS Admin (
@@ -28,7 +50,6 @@ def create_admin_db():
         )
     """)
 
-    # Insert default admin only if not already present
     cur = con.cursor()
     cur.execute("SELECT * FROM Admin WHERE username='admin'")
     if not cur.fetchone():
@@ -46,7 +67,7 @@ def create_admin_db():
 
 
 def create_student_db():
-    con = sqlite3.connect("student.db")
+    con = sqlite3.connect(db_path("student.db"))
     print("[student.db] Database opened successfully")
     con.execute("""
         CREATE TABLE IF NOT EXISTS student (
@@ -68,7 +89,7 @@ def create_student_db():
 
 
 def create_recruit_db():
-    con = sqlite3.connect("recruit.db")
+    con = sqlite3.connect(db_path("recruit.db"))
     print("[recruit.db] Database opened successfully")
     con.execute("""
         CREATE TABLE IF NOT EXISTS recruit (
@@ -86,7 +107,7 @@ def create_recruit_db():
 
 
 def create_notice_db():
-    con = sqlite3.connect("notice.db")
+    con = sqlite3.connect(db_path("notice.db"))
     print("[notice.db] Database opened successfully")
     con.execute("""
         CREATE TABLE IF NOT EXISTS notice (
@@ -102,7 +123,7 @@ def create_notice_db():
 
 
 def create_events_db():
-    con = sqlite3.connect("events.db")
+    con = sqlite3.connect(db_path("events.db"))
     print("[events.db] Database opened successfully")
     con.execute("""
         CREATE TABLE IF NOT EXISTS event (
@@ -118,7 +139,7 @@ def create_events_db():
 
 
 def create_company_db():
-    con = sqlite3.connect("company.db")
+    con = sqlite3.connect(db_path("company.db"))
     print("[company.db] Database opened successfully")
     con.execute("""
         CREATE TABLE IF NOT EXISTS Company (
@@ -134,8 +155,12 @@ def create_company_db():
     print("[company.db] Table created successfully\n")
 
 
+# ---------------------------
+# Run all database creators
+# ---------------------------
+
 if __name__ == "__main__":
-    print("🚀 Starting database creation...\n")
+    print("🚀 Starting database creation in 'databases/' folder...\n")
     create_users_db()
     create_admin_db()
     create_student_db()
@@ -143,4 +168,4 @@ if __name__ == "__main__":
     create_notice_db()
     create_events_db()
     create_company_db()
-    print("✅ All databases and tables created successfully!")
+    print("✅ All databases and tables created successfully inside 'databases/' folder!")
